@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E606080D"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextClock
+        android:id="@+id/overlay_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:format24Hour="HH:mm"
+        android:textColor="#FFFFFF"
+        android:textSize="54sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/overlay_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="NEXORA Lock Screen • designed by quan"
+        android:textColor="#93C5FD"
+        android:textSize="13sp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btn_overlay_unlock"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:backgroundTint="#2563EB"
+        android:text="Mở khóa NEXORA"
+        android:textColor="#FFFFFF" />
+
+    <Button
+        android:id="@+id/btn_overlay_emergency"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#3F1D2E"
+        android:text="Thoát khẩn cấp &amp; Tắt Overlay"
+        android:textColor="#FDA4AF" />
+</LinearLayout>

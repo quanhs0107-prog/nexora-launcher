@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NEXORA Launcher</string>
+    <string name="brand_credit">designed by quan</string>
+    <string name="drawer_title">Tất cả ứng dụng</string>
+    <string name="search_hint">Tìm ứng dụng…</string>
+    <string name="connect_disconnected">Chưa kết nối S21 Ultra</string>
+    <string name="about_title">Giới thiệu NEXORA</string>
+</resources>
