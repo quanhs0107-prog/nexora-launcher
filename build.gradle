@@ -1,7 +1,64 @@
 plugins {
-    id 'com.android.application' version '8.1.4' apply false
+    id 'com.android.application'
 }
 
-tasks.register('clean', Delete) {
-    delete rootProject.buildDir
+android {
+    namespace 'com.nexora.launcher'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.nexora.launcher"
+        minSdk 23
+        targetSdk 33
+        versionCode 1
+        versionName "1.0.0"
+        // Chỉ giữ ngôn ngữ Việt & Anh để giảm kích thước APK trên bộ nhớ 8GB
+        resConfigs "vi", "en"
+        vectorDrawables.useSupportLibrary = false
+        ndk {
+            // Galaxy J2 Prime (MT6737T) là kiến trúc 32-bit armeabi-v7a
+            abiFilters "armeabi-v7a"
+        }
+    }
+
+    buildFeatures {
+        buildConfig false
+        aidl false
+        renderScript false
+        shaders false
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            debuggable false
+            jniDebuggable false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    packagingOptions {
+        resources {
+            excludes += [
+                '/META-INF/{AL2.0,LGPL2.1}',
+                'META-INF/DEPENDENCIES',
+                'META-INF/*.version',
+                'kotlin/**'
+            ]
+        }
+    }
+}
+
+dependencies {
+    // 0 dependency bên ngoài (không AppCompat/Material/Glide) -> APK cực nhẹ & RAM PSS thấp
 }
